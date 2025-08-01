@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atividade: addEventListener em JavaScript</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 20px;
+      line-height: 1.6;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    h1 {
+      color: #333;
+    }
+    section {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 800px;
+      margin: 0 auto 20px auto;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-top: 0;
+      color: #555;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      background-color: #007bff;
+      color: #fff;
+      border-radius: 4px;
+      transition: background-color 0.3s;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    #texto {
+      margin-top: 20px;
+      font-size: 1.2em;
+      color: #333;
+    }
+    pre {
+      background: #eee;
+      padding: 10px;
+      border-radius: 4px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Entendendo o método addEventListener em JavaScript</h1>
+  </header>
+
+  <section>
+    <h2>O que é o addEventListener?</h2>
+    <p>
+      O método <strong>addEventListener</strong> permite que você associe uma função que será executada quando um evento ocorrer em um elemento HTML, como um clique, passar o mouse, pressionar uma tecla, entre outros.
+    </p>
+    <p>
+      Ele é preferível ao uso de atributos HTML ou propriedades como <code>onclick</code>, pois permite adicionar múltiplos ouvintes para o mesmo evento, mantendo o código organizado e separado do HTML.
+    </p>
+    <p><strong>Exemplo básico:</strong></p>
+    <pre><code>
+// Seleciona o botão
+const btn = document.querySelector('button');
+
+// Adiciona um evento de clique
+btn.addEventListener('click', () => {
+  alert('Botão clicado!');
+});
+    </code></pre>
+  </section>
+
+  <section>
+    <h2>Interatividade com addEventListener</h2>
+    <p>Clique no botão abaixo para mudar a cor do texto:</p>
+    <button id="mudarCorBtn">Mudar Cor do Texto</button>
+    <div id="texto">Este texto mudará de cor ao clicar no botão.</div>
+  </section>
+
+  <section>
+    <h2>Código JavaScript</h2>
+    <pre><code id="codigo-js"></code></pre>
+  </section>
+
+  <script>
+    // Seleciona elementos
+    const mudarCorBtn = document.getElementById('mudarCorBtn');
+    const texto = document.getElementById('texto');
+    const codigoJs = document.getElementById('codigo-js');
+
+    // Código JavaScript que será exibido na página
+    const codigo = `
+const btn = document.querySelector('#mudarCorBtn');
+const texto = document.querySelector('#texto');
+
+btn.addEventListener('click', () => {
+  texto.style.color = 'blue';
+});
+    `.trim();
+
+    // Exibe o código na página
+    codigoJs.textContent = codigo;
+
+    // Adiciona o evento ao botão
+    mudarCorBtn.addEventListener('click', () => {
+      texto.style.color = 'blue';
+    });
+  </script>
+</body>
+</html>
